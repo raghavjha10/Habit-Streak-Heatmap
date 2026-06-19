@@ -1,0 +1,307 @@
+.habit-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.habit-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card);
+}
+
+.habit-card.done {
+  border-color: rgba(var(--cat-r, 16), var(--cat-g, 185), var(--cat-b, 129), 0.25);
+}
+
+/* Aceternity gradient border glow */
+.card-glow-border {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,0.05) 0%,
+    transparent 50%,
+    rgba(255,255,255,0.02) 100%
+  );
+  pointer-events: none;
+}
+
+.habit-card::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cat-color), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.habit-card.done::after,
+.habit-card:hover::after {
+  opacity: 0.6;
+}
+
+.habit-card.pop {
+  animation: streak-bounce 0.4s ease;
+}
+
+/* Header */
+.habit-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.habit-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.habit-emoji {
+  font-size: 28px;
+  line-height: 1;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
+}
+
+.habit-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.habit-category {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+/* Actions */
+.habit-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn-complete {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 600;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.btn-complete:hover {
+  border-color: var(--cat-color);
+  color: var(--cat-color);
+  background: rgba(0,0,0,0.2);
+}
+
+.btn-complete.completed {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: var(--accent-emerald);
+  color: var(--accent-emerald);
+}
+
+.btn-icon {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+
+.btn-delete:hover {
+  border-color: var(--accent-rose);
+  color: var(--accent-rose);
+  background: rgba(244, 63, 94, 0.08);
+}
+
+/* Habit stats row */
+.habit-stats {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 14px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.hstat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  position: relative;
+}
+
+.hstat-val {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--cat-color);
+  font-family: var(--font-mono);
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+
+.hstat-label {
+  font-size: 9px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+}
+
+.fire-icon {
+  position: absolute;
+  top: -2px;
+  right: 8px;
+  font-size: 12px;
+  animation: streak-bounce 2s ease infinite;
+}
+
+.hstat-divider {
+  width: 1px;
+  height: 32px;
+  background: var(--border);
+}
+
+/* Week pills */
+.week-pills {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.week-pill {
+  flex: 1;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transition: var(--transition);
+}
+
+.week-pill.today {
+  border-color: var(--border-strong);
+}
+
+.week-pill.done {
+  border-color: transparent;
+}
+
+.wpill-label {
+  font-size: 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 0.5px;
+}
+
+/* Confirm overlay */
+.confirm-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10,10,15,0.92);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-lg);
+  z-index: 10;
+}
+
+.confirm-box {
+  text-align: center;
+  padding: 24px;
+}
+
+.confirm-box p {
+  color: var(--text-primary);
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.confirm-sub {
+  color: var(--text-muted) !important;
+  font-size: 12px !important;
+  margin-bottom: 20px !important;
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.btn-cancel {
+  padding: 8px 18px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 13px;
+  transition: var(--transition);
+}
+
+.btn-cancel:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.btn-delete-confirm {
+  padding: 8px 18px;
+  background: rgba(244, 63, 94, 0.15);
+  border: 1px solid var(--accent-rose);
+  border-radius: var(--radius-sm);
+  color: var(--accent-rose);
+  font-size: 13px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.btn-delete-confirm:hover {
+  background: rgba(244, 63, 94, 0.25);
+}
+
+/* Sparkles */
+.sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.sparkle {
+  position: absolute;
+  font-size: 18px;
+  animation: confetti-pop 0.7s ease forwards;
+}
